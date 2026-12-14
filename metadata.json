@@ -1,0 +1,8 @@
+{
+  "name": "Remix Real Estate Scenario Builder",
+  "description": "A responsive single-page Real Estate Investment Scenario Builder \u0026 Tracker with dynamic financial math, charting, and Excel export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
