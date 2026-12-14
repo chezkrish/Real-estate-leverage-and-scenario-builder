@@ -39,7 +39,7 @@ export const Dashboard = ({ inputs, results }: { inputs: Inputs, results: any })
       tone === 'positive'
         ? 'text-[#2C5E43]'
         : tone === 'negative'
-          ? 'text-[#B83B28]'
+          ? 'text-[#855814]'
           : 'text-[#1C1917]';
 
     return (
@@ -132,7 +132,7 @@ export const Dashboard = ({ inputs, results }: { inputs: Inputs, results: any })
               <RechartsTooltip content={<CustomTooltip />} />
               <Legend wrapperStyle={{ paddingTop: '12px', fontSize: '11px', fontWeight: 500, color: '#6B6459' }} iconType="circle" />
               <Bar yAxisId="left" dataKey="loanBalance" name="Loan Principal" fill="#D6CEBC" radius={[3, 3, 0, 0]} maxBarSize={38} />
-              <Line yAxisId="left" type="monotone" dataKey="cumulativeEquity" name="Equity (Value)" stroke="#2C5E43" strokeWidth={2.5} dot={{ r: 3, strokeWidth: 2, fill: '#FBF8F1' }} activeDot={{ r: 5, fill: '#B83B28', stroke: '#FBF8F1' }} />
+              <Line yAxisId="left" type="monotone" dataKey="cumulativeEquity" name="Equity (Value)" stroke="#2C5E43" strokeWidth={2.5} dot={{ r: 3, strokeWidth: 2, fill: '#FBF8F1' }} activeDot={{ r: 5, fill: '#284B63', stroke: '#FBF8F1' }} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -158,7 +158,7 @@ export const Dashboard = ({ inputs, results }: { inputs: Inputs, results: any })
                   <td className="py-3 px-4 font-mono tabular-nums whitespace-nowrap">{formatCurrency(row.propertyValue, inputs.currencySymbol)}</td>
                   <td className="py-3 px-4 font-mono tabular-nums whitespace-nowrap">{formatCurrency(row.loanBalance, inputs.currencySymbol)}</td>
                   <td className="py-3 px-4 font-mono tabular-nums font-medium text-[#2C5E43] whitespace-nowrap">{formatCurrency(row.equity, inputs.currencySymbol)}</td>
-                  <td className={`py-3 px-4 text-right font-mono tabular-nums font-medium whitespace-nowrap ${row.netCashFlow >= 0 ? 'text-[#2C5E43]' : 'text-[#B83B28]'}`}>
+                  <td className={`py-3 px-4 text-right font-mono tabular-nums font-medium whitespace-nowrap ${row.netCashFlow >= 0 ? 'text-[#2C5E43]' : 'text-[#855814]'}`}>
                     {row.netCashFlow > 0 ? '+' : ''}{formatCurrency(row.netCashFlow, inputs.currencySymbol)}
                   </td>
                 </tr>

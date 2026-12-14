@@ -90,7 +90,7 @@ const InputSlider = ({
         step={step}
         value={displayVal}
         onChange={handleInput}
-        className="w-full h-1.5 bg-[#F3EDE0] rounded-lg appearance-none cursor-pointer accent-[#B83B28] touch-pan-y"
+        className="w-full h-1.5 bg-[#F3EDE0] rounded-lg appearance-none cursor-pointer accent-[#284B63] touch-pan-y"
       />
     </div>
   );

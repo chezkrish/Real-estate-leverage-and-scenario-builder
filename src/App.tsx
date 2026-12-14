@@ -66,9 +66,9 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`py-1.5 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B83B28] ${
+                  className={`py-1.5 text-sm font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#284B63] ${
                     isActive
-                      ? 'border-[#B83B28] text-[#1C1917]'
+                      ? 'border-[#284B63] text-[#1C1917]'
                       : 'border-transparent text-[#6B6459] hover:text-[#1C1917]'
                   }`}
                 >
@@ -82,7 +82,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#B83B28] hover:bg-[#9D301F] rounded transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B83B28]"
+              className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-white bg-[#284B63] hover:bg-[#1E3A4D] rounded transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#284B63]"
             >
               <Download size={15} aria-hidden="true" />
               <span className="hidden sm:inline">Export to Excel (.xlsx)</span>
@@ -102,7 +102,7 @@ export default function App() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`py-2 text-xs font-medium whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                   isActive
-                    ? 'border-[#B83B28] text-[#1C1917]'
+                    ? 'border-[#284B63] text-[#1C1917]'
                     : 'border-transparent text-[#6B6459]'
                 }`}
               >
@@ -141,7 +141,7 @@ export default function App() {
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 border border-[#DED6C6] bg-[#FBF8F1] hover:bg-white rounded text-xs font-medium text-[#1C1917] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B83B28]"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 border border-[#DED6C6] bg-[#FBF8F1] hover:bg-white rounded text-xs font-medium text-[#1C1917] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#284B63]"
         >
           <RotateCcw size={13} className="text-[#6B6459]" aria-hidden="true" />
           <span className="hidden sm:inline">Reset Defaults</span>
@@ -174,22 +174,22 @@ export default function App() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <a href="https://www.youtube.com/results?search_query=real+estate+leverage" target="_blank" rel="noopener noreferrer" className="bg-white p-5 rounded-md border border-[#DED6C6] hover:border-[#1C1917] transition-colors group">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-semibold text-base text-[#1C1917] group-hover:text-[#B83B28] transition-colors">Understanding Real Estate Leverage</h3>
-                      <ExternalLink size={16} className="text-[#6B6459] group-hover:text-[#B83B28] shrink-0 ml-2 mt-0.5 transition-colors" />
+                      <h3 className="font-semibold text-base text-[#1C1917] group-hover:text-[#284B63] transition-colors">Understanding Real Estate Leverage</h3>
+                      <ExternalLink size={16} className="text-[#6B6459] group-hover:text-[#284B63] shrink-0 ml-2 mt-0.5 transition-colors" />
                     </div>
                     <p className="text-sm text-[#6B6459] leading-relaxed">A comprehensive guide on how leverage works in real estate investing and how to maximize your returns safely.</p>
                   </a>
                   <a href="https://www.youtube.com/results?search_query=calculate+roi+xirr+real+estate" target="_blank" rel="noopener noreferrer" className="bg-white p-5 rounded-md border border-[#DED6C6] hover:border-[#1C1917] transition-colors group">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-semibold text-base text-[#1C1917] group-hover:text-[#B83B28] transition-colors">How to Calculate ROI and XIRR</h3>
-                      <ExternalLink size={16} className="text-[#6B6459] group-hover:text-[#B83B28] shrink-0 ml-2 mt-0.5 transition-colors" />
+                      <h3 className="font-semibold text-base text-[#1C1917] group-hover:text-[#284B63] transition-colors">How to Calculate ROI and XIRR</h3>
+                      <ExternalLink size={16} className="text-[#6B6459] group-hover:text-[#284B63] shrink-0 ml-2 mt-0.5 transition-colors" />
                     </div>
                     <p className="text-sm text-[#6B6459] leading-relaxed">Learn the math behind Internal Rate of Return (IRR/XIRR) and why it's the best metric for multi-year cash flows.</p>
                   </a>
                   <a href="https://www.youtube.com/results?search_query=analyzing+rental+properties" target="_blank" rel="noopener noreferrer" className="bg-white p-5 rounded-md border border-[#DED6C6] hover:border-[#1C1917] transition-colors group">
                     <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-semibold text-base text-[#1C1917] group-hover:text-[#B83B28] transition-colors">Analyzing Rental Properties</h3>
-                      <ExternalLink size={16} className="text-[#6B6459] group-hover:text-[#B83B28] shrink-0 ml-2 mt-0.5 transition-colors" />
+                      <h3 className="font-semibold text-base text-[#1C1917] group-hover:text-[#284B63] transition-colors">Analyzing Rental Properties</h3>
+                      <ExternalLink size={16} className="text-[#6B6459] group-hover:text-[#284B63] shrink-0 ml-2 mt-0.5 transition-colors" />
                     </div>
                     <p className="text-sm text-[#6B6459] leading-relaxed">Deep dive into estimating vacancy rates, maintenance expenses, and projecting rent growth over time.</p>
                   </a>
@@ -226,10 +226,10 @@ export default function App() {
         <footer className="pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-4 text-center text-xs text-[#6B6459] shrink-0 border-t border-[#DED6C6] bg-[#F3EDE0]/50 w-full z-10">
           <p className="font-medium text-[#1C1917]">Crafted with love & AI by Krishna Pethaperumal. Replace 'trust me bro' social media hype with real XIRR math before you sign the deed</p>
           <p className="mt-1 flex items-center justify-center gap-4 flex-wrap text-[11px]">
-            <a href="https://linkedin.com/in/chezkrish" target="_blank" rel="noopener noreferrer" className="text-[#1C1917] underline decoration-[#B83B28] underline-offset-4 hover:text-[#B83B28] inline-flex items-center gap-1 transition-colors">
+            <a href="https://linkedin.com/in/chezkrish" target="_blank" rel="noopener noreferrer" className="text-[#1C1917] underline decoration-[#284B63] underline-offset-4 hover:text-[#284B63] inline-flex items-center gap-1 transition-colors">
               <Linkedin size={12} /> chezkrish
             </a>
-            <a href="mailto:krishna.pethaperumal@gmail.com" className="text-[#1C1917] underline decoration-[#B83B28] underline-offset-4 hover:text-[#B83B28] inline-flex items-center gap-1 transition-colors">
+            <a href="mailto:krishna.pethaperumal@gmail.com" className="text-[#1C1917] underline decoration-[#284B63] underline-offset-4 hover:text-[#284B63] inline-flex items-center gap-1 transition-colors">
               <Mail size={12} /> krishna.pethaperumal@gmail.com
             </a>
           </p>
