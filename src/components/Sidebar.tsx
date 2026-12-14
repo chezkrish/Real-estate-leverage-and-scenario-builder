@@ -10,21 +10,21 @@ interface SidebarProps {
 }
 
 const Tooltip = ({ text, align = 'left' }: { text: string, align?: 'left' | 'right' }) => (
-  <div className="group relative flex items-center ml-1 z-50">
-    <Info size={12} className="text-slate-400 cursor-pointer hover:text-slate-600" />
-    <div className={`pointer-events-none absolute top-full mt-1 w-48 opacity-0 transition-opacity group-hover:opacity-100 bg-slate-800 text-white text-[10px] rounded p-2 z-[999] shadow-lg font-normal tracking-normal normal-case ${align === 'right' ? '-right-2 md:right-auto md:-left-2 text-right md:text-left' : '-left-2 text-left'}`}>
+  <div className="group relative flex items-center ml-1 z-50 shrink-0">
+    <Info size={12} className="text-[#6B6459] cursor-pointer hover:text-[#1C1917] transition-colors" />
+    <div className={`pointer-events-none absolute top-full mt-1.5 w-48 max-w-[calc(100vw-2rem)] opacity-0 transition-opacity group-hover:opacity-100 bg-[#1C1917] text-[#FBF8F1] text-[11px] leading-snug rounded p-2.5 z-[999] shadow-lg font-normal tracking-normal normal-case ${align === 'right' ? 'right-0 text-left' : '-left-2 text-left'}`}>
       {text}
-      <div className={`absolute bottom-full border-4 border-transparent border-b-slate-800 ${align === 'right' ? 'right-3 md:right-auto md:left-3' : 'left-3'}`}></div>
+      <div className={`absolute bottom-full border-4 border-transparent border-b-[#1C1917] ${align === 'right' ? 'right-1.5' : 'left-3'}`}></div>
     </div>
   </div>
 );
 
 const Section = ({ title, children }: { title: string, children: React.ReactNode }) => (
-  <div className="flex flex-col border border-slate-100 rounded-xl bg-white shadow-sm relative shrink-0">
-    <div className="bg-slate-50 px-3 py-2 border-b border-slate-100 rounded-t-xl">
-      <h2 className="text-xs font-bold text-slate-800 uppercase tracking-wider">{title}</h2>
+  <div className="flex flex-col border border-[#DED6C6] rounded-md bg-white relative shrink-0">
+    <div className="bg-[#F3EDE0]/55 px-3 py-2 sm:px-3.5 sm:py-2.5 border-b border-[#DED6C6] rounded-t-md">
+      <h2 className="font-serif text-base font-semibold text-[#1C1917]">{title}</h2>
     </div>
-    <div className="p-3 flex flex-col gap-3">
+    <div className="p-3 sm:p-3.5 flex flex-col gap-3 sm:gap-3.5">
       {children}
     </div>
   </div>
@@ -66,21 +66,21 @@ const InputSlider = ({
   }
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1.5">
       <div className="flex justify-between items-center flex-wrap gap-x-2 gap-y-1">
-        <label className="text-[10px] font-semibold text-slate-500 flex items-center gap-1 shrink-0">
+        <label className="text-xs font-medium text-[#6B6459] flex items-center gap-1 shrink-0">
           {label}
           {tooltip && <Tooltip text={tooltip} />}
         </label>
-        <div className="flex items-center bg-slate-100 px-1.5 py-0.5 rounded focus-within:ring-1 focus-within:ring-indigo-400 border border-transparent">
-          {prefix && <span className="text-[10px] sm:text-xs font-bold text-slate-500 shrink-0">{prefix}</span>}
+        <div className="flex items-center bg-[#FBF8F1] px-2 py-1 rounded border border-[#DED6C6] focus-within:border-[#1C1917] transition-colors">
+          {prefix && <span className="text-xs font-mono font-medium text-[#6B6459] shrink-0">{prefix}</span>}
           <input 
             type="number"
             value={val}
             onChange={handleInput}
-            className="w-16 bg-transparent text-[10px] sm:text-xs font-bold text-slate-700 outline-none text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="w-16 bg-transparent text-xs font-mono tabular-nums font-medium text-[#1C1917] outline-none text-right [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
-          {suffix && <span className="text-[10px] sm:text-xs font-bold text-slate-500 shrink-0 ml-0.5">{suffix}</span>}
+          {suffix && <span className="text-xs font-mono font-medium text-[#6B6459] shrink-0 ml-0.5">{suffix}</span>}
         </div>
       </div>
       <input
@@ -90,7 +90,7 @@ const InputSlider = ({
         step={step}
         value={displayVal}
         onChange={handleInput}
-        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600 touch-pan-y"
+        className="w-full h-1.5 bg-[#F3EDE0] rounded-lg appearance-none cursor-pointer accent-[#B83B28] touch-pan-y"
       />
     </div>
   );
@@ -115,26 +115,26 @@ const InputField = ({
   tooltip?: string;
   tooltipAlign?: 'left' | 'right';
 }) => (
-  <div className="flex flex-col gap-1">
-    <label className="text-[10px] font-semibold text-slate-500 flex items-center gap-1 flex-wrap">
-      {label}
+  <div className="flex flex-col justify-between gap-1 min-w-0">
+    <label className="text-[11px] font-medium text-[#6B6459] flex items-center gap-0.5 whitespace-nowrap min-w-0">
+      <span className="truncate">{label}</span>
       {tooltip && <Tooltip text={tooltip} align={tooltipAlign} />}
     </label>
     <div className="relative">
       {prefix && (
-        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2">
-          <span className="text-slate-500 text-xs font-medium">{prefix}</span>
+        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5">
+          <span className="text-[#6B6459] text-xs font-mono font-medium">{prefix}</span>
         </div>
       )}
       <input
         type="number"
         value={inputs[name] as string}
         onChange={(e) => handleNumberChange(name, e.target.value)}
-        className={`block w-full border border-slate-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-indigo-400 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${prefix ? 'pl-6' : ''} ${suffix ? 'pr-6' : ''}`}
+        className={`block w-full bg-[#FBF8F1] border border-[#DED6C6] rounded px-2.5 py-1.5 text-xs font-mono tabular-nums text-[#1C1917] focus:border-[#1C1917] outline-none transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${prefix ? 'pl-6' : ''} ${suffix ? 'pr-6' : ''}`}
       />
       {suffix && (
-        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-          <span className="text-slate-500 text-xs font-medium">{suffix}</span>
+        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2.5">
+          <span className="text-[#6B6459] text-xs font-mono font-medium">{suffix}</span>
         </div>
       )}
     </div>
@@ -154,9 +154,9 @@ const InputDate = ({
   setInputs: React.Dispatch<React.SetStateAction<Inputs>>;
   tooltip?: string;
 }) => (
-  <div className="mb-3 last:mb-0">
+  <div className="mb-1 last:mb-0">
     <div className="flex justify-between items-center mb-1">
-      <label className="text-[10px] font-semibold text-slate-500 flex items-center gap-1 flex-wrap">
+      <label className="text-xs font-medium text-[#6B6459] flex items-center gap-1 flex-wrap">
         {label}
         {tooltip && <Tooltip text={tooltip} />}
       </label>
@@ -166,7 +166,7 @@ const InputDate = ({
         type="date"
         value={inputs[name] as string}
         onChange={(e) => setInputs(prev => ({ ...prev, [name]: e.target.value }))}
-        className="block w-full border border-slate-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-indigo-400 outline-none"
+        className="block w-full bg-[#FBF8F1] border border-[#DED6C6] rounded px-2.5 py-1.5 text-xs font-mono tabular-nums text-[#1C1917] focus:border-[#1C1917] outline-none transition-colors"
       />
     </div>
   </div>
@@ -202,13 +202,13 @@ const DerivedInput = ({
 
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-[10px] font-semibold text-slate-500 flex items-center gap-1 flex-wrap">
+      <label className="text-xs font-medium text-[#6B6459] flex items-center gap-1 flex-wrap">
         {label}
         {tooltip && <Tooltip text={tooltip} />}
       </label>
       <div className="relative">
-        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2">
-          <span className="text-slate-500 text-xs font-medium">{currencySymbol}</span>
+        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5">
+          <span className="text-[#6B6459] text-xs font-mono font-medium">{currencySymbol}</span>
         </div>
         <input
           type="number"
@@ -219,7 +219,7 @@ const DerivedInput = ({
             setIsFocused(false);
             setLocalVal(value.toString());
           }}
-          className="block w-full border border-slate-200 rounded px-2 py-1 text-xs focus:ring-1 focus:ring-indigo-400 outline-none pl-6 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          className="block w-full bg-[#FBF8F1] border border-[#DED6C6] rounded px-2.5 py-1.5 text-xs font-mono tabular-nums text-[#1C1917] focus:border-[#1C1917] outline-none transition-colors pl-6 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
         />
       </div>
     </div>
@@ -256,23 +256,23 @@ export const Sidebar: React.FC<SidebarProps> = ({ inputs, setInputs, results }) 
            handleNumberChange={handleNumberChange}
            tooltip="Current market price per square foot."
         />
-        <div className="grid grid-cols-2 gap-2 mt-2">
+        <div className="grid grid-cols-2 gap-2 mt-1 items-end">
           <InputField label="Closing Cost %" name="closingCostPct" inputs={inputs} handleNumberChange={handleNumberChange} tooltip="Taxes, registration, & broker fees." />
           <InputField label="Other Upfront Costs" name="otherUpfrontCosts" prefix={inputs.currencySymbol} inputs={inputs} handleNumberChange={handleNumberChange} tooltip="Fixed costs like interiors or repairs." tooltipAlign="right" />
         </div>
-        <div className="p-2 bg-indigo-50 border border-indigo-100 rounded mt-2">
+        <div className="p-3 bg-[#F3EDE0]/60 border border-[#DED6C6] rounded mt-1">
           <div className="flex items-center">
-            <p className="text-[10px] text-indigo-400 font-bold uppercase">Total Purchase Price</p>
+            <p className="text-xs text-[#6B6459] font-medium">Total Purchase Price</p>
             <Tooltip text="Base Price (Square Footage x Price per Sq. Ft.) + Closing Costs + Other Upfront Costs" />
           </div>
-          <p className="text-sm font-bold text-indigo-900 mt-0.5">
+          <p className="text-base font-mono tabular-nums font-medium text-[#1C1917] mt-1">
             {formatCurrency(results.purchasePrice + (results.purchasePrice * (Number(inputs.closingCostPct) || 0) / 100) + (Number(inputs.otherUpfrontCosts) || 0), inputs.currencySymbol)}
           </p>
         </div>
       </Section>
 
       <Section title="Financing">
-        <div className="space-y-4 mb-4">
+        <div className="space-y-3.5">
           <DerivedInput
             label="Loan Amount"
             value={Number(inputs.loanAmount) || 0}
@@ -327,15 +327,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ inputs, setInputs, results }) 
            handleNumberChange={handleNumberChange}
            tooltip="Annual interest rate charged on the loan."
         />
-        <div className="mt-2">
+        <div>
           <InputField label="Tenure (Yrs)" name="loanTenureYears" inputs={inputs} handleNumberChange={handleNumberChange} tooltip="Duration of the loan in years." />
         </div>
-        <div className="p-2 bg-indigo-50 border border-indigo-100 rounded mt-2">
+        <div className="p-3 bg-[#F3EDE0]/60 border border-[#DED6C6] rounded mt-1">
           <div className="flex items-center">
-            <p className="text-[10px] text-indigo-400 font-bold uppercase">Monthly EMI</p>
+            <p className="text-xs text-[#6B6459] font-medium">Monthly EMI</p>
             <Tooltip text="Equated Monthly Installment. The fixed amount paid monthly to clear the loan." />
           </div>
-          <p className="text-sm font-bold text-indigo-900 mt-0.5">
+          <p className="text-base font-mono tabular-nums font-medium text-[#1C1917] mt-1">
             {formatCurrency(results.emi, inputs.currencySymbol)}
           </p>
         </div>
@@ -360,21 +360,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ inputs, setInputs, results }) 
            handleNumberChange={handleNumberChange}
            tooltip="Expected annual growth in rental income."
         />
-        <div className="space-y-1.5 text-xs bg-slate-50 p-2 rounded">
+        <div className="space-y-1.5 text-xs bg-[#FBF8F1] border border-[#DED6C6] p-2.5 rounded">
            <div className="flex justify-between">
-             <span className="text-slate-500">Vacancy Rate</span>
-             <span className="font-semibold text-slate-700">{Number(inputs.vacancyRate)||0}%</span>
+             <span className="text-[#6B6459]">Vacancy Rate</span>
+             <span className="font-mono tabular-nums font-medium text-[#1C1917]">{Number(inputs.vacancyRate)||0}%</span>
            </div>
-           <div className="flex justify-between mt-1">
-             <span className="text-slate-500">Monthly Expenses</span>
-             <span className="font-semibold text-slate-700">{formatCurrency(Number(inputs.monthlyExpensesInitial)||0, inputs.currencySymbol)}</span>
+           <div className="flex justify-between pt-1 border-t border-[#DED6C6]/60">
+             <span className="text-[#6B6459]">Monthly Expenses</span>
+             <span className="font-mono tabular-nums font-medium text-[#1C1917]">{formatCurrency(Number(inputs.monthlyExpensesInitial)||0, inputs.currencySymbol)}</span>
            </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 mt-2">
+        <div className="grid grid-cols-2 gap-2 items-end">
           <InputField label="Vacancy %" name="vacancyRate" inputs={inputs} handleNumberChange={handleNumberChange} tooltip="Percentage of time the property might stay unrented." />
           <InputField label="Expenses/Mo" name="monthlyExpensesInitial" prefix={inputs.currencySymbol} inputs={inputs} handleNumberChange={handleNumberChange} tooltip="Maintenance, HOA, and management fees." tooltipAlign="right" />
         </div>
-        <div className="mt-2">
+        <div>
            <InputSlider
               label="Property Apprec. %"
               name="propertyAppreciation"
